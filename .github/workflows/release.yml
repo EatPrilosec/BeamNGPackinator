@@ -41,11 +41,19 @@ jobs:
     - name: Build executable
       run: pyinstaller --onefile --windowed --name "Packinator" main.py
 
+    - name: Rename executable (Linux)
+      if: matrix.os == 'ubuntu-latest'
+      run: mv dist/Packinator dist/Packinator-${{ github.ref_name }}-linux
+
+    - name: Rename executable (Windows)
+      if: matrix.os == 'windows-latest'
+      run: mv dist/Packinator.exe dist/Packinator-${{ github.ref_name }}-windows.exe
+
     - name: Upload Artifact
       uses: actions/upload-artifact@v4
       with:
         name: ${{ matrix.asset_name }}
-        path: dist/${{ matrix.artifact_name }}
+        path: dist/Packinator-*
 
   release:
     name: Create Release
@@ -61,17 +69,17 @@ jobs:
       uses: actions/download-artifact@v4
       with:
         name: Packinator-linux
+        path: release-files
 
     - name: Download Windows Artifact
       uses: actions/download-artifact@v4
       with:
         name: Packinator-windows.exe
+        path: release-files
 
     - name: Create Release
       uses: softprops/action-gh-release@v1
       with:
-        files: |
-          Packinator
-          Packinator.exe
+        files: release-files/*
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

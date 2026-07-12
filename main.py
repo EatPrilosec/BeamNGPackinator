@@ -146,7 +146,7 @@ class PackinatorApp(ctk.CTk):
             self.wset("Last", "In", folder)
 
     def browse_out(self):
-        folder = filedialog.askdirectory(initialdir=self.out_var.get())
+        folder = filedialog.askdirectory(initialdir=self.out_var.get(), mustexist=False)
         if folder:
             self.out_var.set(folder)
             self.wset("Last", "Out", folder)
