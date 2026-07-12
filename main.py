@@ -203,6 +203,8 @@ class PackinatorApp(ctk.CTk):
         in_dir = self.in_var.get()
         out_dir = self.out_var.get()
         
+        os.makedirs(out_dir, exist_ok=True)
+        
         if not os.path.isdir(in_dir) or not os.path.isdir(out_dir):
             self.after(0, lambda: messagebox.showerror("Error", "Invalid Input or Output Directory"))
             self.finish_packinate()
